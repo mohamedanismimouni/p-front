@@ -1,0 +1,241 @@
+<div class="min-h-screen bg-background">
+  <app-header />
+  
+  <main class="container py-6">
+    <app-breadcrumb [items]="breadcrumbItems" />
+
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-4">
+        <a routerLink="/">
+          <app-button variant="outline" size="icon" class="h-10 w-10">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+          </app-button>
+        </a>
+        <div>
+          <h1 class="text-2xl font-bold text-foreground">Détail de la facture</h1>
+          <p class="text-muted-foreground mt-0.5">
+            Consultez et modifiez les informations de la facture
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <ng-container *ngIf="invoice() as invoiceData">
+      <div class="space-y-6 animate-fade-in">
+        <!-- Action Bar -->
+        <div class="flex flex-wrap items-center justify-end gap-3">
+          <app-button variant="outline" class="gap-2">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            Consulter la GED
+          </app-button>
+          <app-button class="gap-2 bg-success text-success-foreground hover:bg-success/90">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+            Afficher dans Le SIG
+          </app-button>
+          <app-button class="gap-2 bg-brand-gold text-primary-foreground hover:bg-brand-gold-dark">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+            Déverser dans Le SIG
+          </app-button>
+        </div>
+
+        <!-- Invoice Info Card -->
+        <app-data-card>
+          <div class="flex items-start justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 bg-brand-gold/10 rounded-lg flex items-center justify-center">
+                <svg class="h-5 w-5 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-lg font-semibold">Facture: WAGA ENERGY - {{ invoiceData.numeroFacture }}</h2>
+                <p class="text-sm text-muted-foreground">Détails complets de la facture</p>
+              </div>
+            </div>
+            <app-button variant="outline" class="gap-2">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              </svg>
+              Modifier les informations
+            </app-button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+            <app-data-field-input label="Activité" [value]="invoiceData.activite" />
+            <app-data-field-input label="Service destinataire" [value]="invoiceData.serviceDestinataire" />
+            <app-data-field-input label="Gestionnaire" [value]="invoiceData.gestionnaire" />
+            
+            <app-data-field-input label="Code produit" [value]="invoiceData.codeProduit" />
+            <app-data-field-input label="N°Dossier/Avenant" [value]="invoiceData.numeroDossierAvenant" />
+            <app-data-field-input label="N°Chantier/Avenant" [value]="invoiceData.numeroChantierAvenant" />
+            
+            <app-data-field-input label="N°de dépense/Situation" [value]="invoiceData.numeroDepenseSituation" />
+            <div class="space-y-1.5">
+              <label class="form-label">Phase/Jalon</label>
+              <div class="flex items-center gap-2 h-10">
+                <app-status-badge variant="pending">À traiter</app-status-badge>
+                <app-status-badge variant="warning">À valider</app-status-badge>
+              </div>
+            </div>
+            <app-data-field-input label="Nom du marché" [value]="invoiceData.nomMarche" />
+          </div>
+        </app-data-card>
+
+        <!-- Financial Details Card -->
+        <app-data-card>
+          <app-data-card-header 
+            title="Informations financières" 
+            subtitle="Montants et dates de la facture"
+          />
+          
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            <div class="text-center p-4 bg-secondary/50 rounded-lg">
+              <p class="text-xs text-muted-foreground uppercase tracking-wider mb-1">Montant HT</p>
+              <p class="text-xl font-bold text-foreground">{{ invoiceData.montantHT.toFixed(1) }}</p>
+            </div>
+            <div class="text-center p-4 bg-secondary/50 rounded-lg">
+              <p class="text-xs text-muted-foreground uppercase tracking-wider mb-1">Montant TVA</p>
+              <p class="text-xl font-bold text-foreground">{{ invoiceData.montantTVA.toFixed(1) }}</p>
+            </div>
+            <div class="text-center p-4 bg-brand-gold/10 rounded-lg border border-brand-gold/20">
+              <p class="text-xs text-muted-foreground uppercase tracking-wider mb-1">Montant TTC</p>
+              <p class="text-xl font-bold text-brand-navy">{{ invoiceData.montantTTC.toFixed(1) }}</p>
+            </div>
+            <div class="text-center p-4 bg-secondary/50 rounded-lg">
+              <p class="text-xs text-muted-foreground uppercase tracking-wider mb-1">Date réception</p>
+              <p class="text-sm font-semibold text-foreground">{{ invoiceData.dateReception }}</p>
+            </div>
+            <div class="text-center p-4 bg-secondary/50 rounded-lg">
+              <p class="text-xs text-muted-foreground uppercase tracking-wider mb-1">Date facture</p>
+              <p class="text-sm font-semibold text-foreground">{{ invoiceData.dateFacture }}</p>
+            </div>
+            <div class="text-center p-4 bg-secondary/50 rounded-lg">
+              <p class="text-xs text-muted-foreground uppercase tracking-wider mb-1">Date exigibilité</p>
+              <p class="text-sm font-semibold text-foreground">{{ invoiceData.dateExigibilite }}</p>
+            </div>
+          </div>
+        </app-data-card>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 py-4">
+          <app-button variant="outline" class="gap-2">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+            </svg>
+            Ajouter un signataire
+          </app-button>
+          <app-button variant="outline" class="gap-2">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+            </svg>
+            Ajouter une piece jointe
+          </app-button>
+          <app-button variant="outline" class="gap-2">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Facture prise à tort
+          </app-button>
+          <app-button variant="destructive" class="gap-2">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Refuser la facture
+          </app-button>
+        </div>
+
+        <!-- Commentaires Section -->
+        <app-collapsible title="Commentaires">
+          <app-data-card class="space-y-4">
+            <div class="flex items-center justify-end gap-2 mb-4">
+              <app-button variant="outline" size="sm">Annuler les modifications</app-button>
+              <app-button size="sm" class="bg-brand-gold text-primary-foreground hover:bg-brand-gold-dark gap-2">
+                Enregistrer
+              </app-button>
+            </div>
+            <div class="border border-border rounded-lg overflow-hidden">
+              <table class="w-full text-sm">
+                <thead class="bg-secondary">
+                  <tr>
+                    <th class="text-left p-3 font-medium">Date</th>
+                    <th class="text-left p-3 font-medium">Gestionnaire</th>
+                    <th class="text-left p-3 font-medium">Commentaire</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr 
+                    *ngFor="let comment of invoiceData.commentaires; trackBy: trackByCommentIndex" 
+                    class="border-t border-border"
+                  >
+                    <td class="p-3">{{ comment.date }}</td>
+                    <td class="p-3">{{ comment.gestionnaire }}</td>
+                    <td class="p-3">{{ comment.commentaire }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex gap-4">
+              <div class="flex-1">
+                <label class="form-label">Nouveau commentaire</label>
+                <textarea 
+                  class="w-full h-24 px-3 py-2 text-sm border border-border rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-brand-gold"
+                  placeholder="Ajouter un commentaire..."
+                ></textarea>
+                <p class="text-xs text-muted-foreground mt-1">0 sur 200 caractères</p>
+              </div>
+            </div>
+          </app-data-card>
+        </app-collapsible>
+
+        <!-- Historique Section -->
+        <app-collapsible title="Historique">
+          <app-data-card>
+            <div class="border border-border rounded-lg overflow-hidden">
+              <table class="w-full text-sm">
+                <thead class="bg-secondary">
+                  <tr>
+                    <th class="text-left p-3 font-medium">Id</th>
+                    <th class="text-left p-3 font-medium">Événement</th>
+                    <th class="text-left p-3 font-medium">Message</th>
+                    <th class="text-left p-3 font-medium">Date traitement</th>
+                    <th class="text-left p-3 font-medium">Code retour</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr *ngFor="let history of invoiceData.historique; trackBy: trackByHistoryId">
+                    <td class="p-3 font-mono">{{ history.id }}</td>
+                    <td class="p-3">{{ history.evenement }}</td>
+                    <td class="p-3 text-muted-foreground">{{ history.message || '(Aucun)' }}</td>
+                    <td class="p-3">{{ history.dateTraitement }}</td>
+                    <td class="p-3 font-mono text-muted-foreground">{{ history.codeRetour }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </app-data-card>
+        </app-collapsible>
+      </div>
+    </ng-container>
+
+    <div *ngIf="!invoice()" class="text-center py-12">
+      <p class="text-muted-foreground">Facture non trouvée</p>
+    </div>
+  </main>
+</div>

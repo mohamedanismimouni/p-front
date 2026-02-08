@@ -1,0 +1,13 @@
+<div [class]="'flex items-start justify-between mb-6 ' + class">
+    <div>
+        <h2 class="text-lg font-semibold text-foreground">{{ title }}</h2>
+        @if (subtitle) {
+            <p class="text-sm text-muted-foreground mt-0.5">{{ subtitle }}</p>
+        }
+    </div>
+    @if (hasAction) {
+        <div>
+            <ng-content select="[action]" />
+        </div>
+    }
+</div>

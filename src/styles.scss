@@ -1,1 +1,92 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* BPI France Brand Colors */
+    --brand-gold: 45 100% 57%;
+    --brand-gold-light: 45 100% 57%;
+    --brand-gold-dark: 45 100% 57%;
+    --brand-navy: 220 60% 20%;
+    --brand-navy-light: 220 40% 30%;
+    
+    --background: 220 20% 97%;
+    --foreground: 220 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    --primary: 45 90% 45%;
+    --primary-foreground: 220 60% 15%;
+
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 220 30% 25%;
+
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 15% 45%;
+
+    --accent: 220 60% 20%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 60% 15%;
+
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 45 90% 45%;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .card-elevated {
+    @apply bg-card rounded-lg shadow-sm border border-border/50;
+  }
+
+  .section-header {
+    @apply text-sm font-semibold text-accent uppercase tracking-wide;
+  }
+
+  .form-label {
+    @apply text-sm font-medium text-muted-foreground mb-1.5 block;
+  }
+
+  .form-value {
+    @apply text-sm font-medium text-foreground;
+  }
+
+  .data-table-header {
+    @apply bg-accent text-accent-foreground text-xs font-semibold uppercase tracking-wider;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,106 @@
+<div class="bg-card rounded-lg border border-border/60 shadow-card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full caption-bottom text-sm">
+          <thead>
+            <tr class="bg-accent hover:bg-accent border-b">
+              <th class="w-12 p-4 text-left">
+                <app-checkbox />
+              </th>
+              <th class="p-4 text-left text-accent-foreground font-semibold text-xs uppercase tracking-wider">
+                N°Facture reçue
+              </th>
+              <th class="p-4 text-left text-accent-foreground font-semibold text-xs uppercase tracking-wider">
+                N°Dépense
+              </th>
+              <th class="p-4 text-left text-accent-foreground font-semibold text-xs uppercase tracking-wider">
+                N°Dossier
+              </th>
+              <th class="p-4 text-left text-accent-foreground font-semibold text-xs uppercase tracking-wider">
+                Nom fournisseur
+              </th>
+              <th class="p-4 text-right text-accent-foreground font-semibold text-xs uppercase tracking-wider">
+                Montant HT
+              </th>
+              <th class="p-4 text-right text-accent-foreground font-semibold text-xs uppercase tracking-wider">
+                Montant TVA
+              </th>
+              <th class="p-4 text-right text-accent-foreground font-semibold text-xs uppercase tracking-wider">
+                Montant TTC
+              </th>
+              <th class="p-4 text-left text-accent-foreground font-semibold text-xs uppercase tracking-wider">
+                Phase
+              </th>
+              <th class="w-12"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let invoice of invoices; let i = index; trackBy: trackByInvoiceId"
+              class="border-b hover:bg-secondary/50 transition-colors animate-fade-in"
+              [style.animation-delay]="i * 50 + 'ms'"
+            >
+              <td class="p-4">
+                <app-checkbox />
+              </td>
+              <td class="p-4">
+                <a
+                  [routerLink]="['/factures', invoice.id]"
+                  class="flex items-center gap-2 text-info hover:text-info/80 font-medium transition-colors group"
+                >
+                  {{ invoice.numeroFacture }}
+                  <svg class="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" 
+                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                </a>
+              </td>
+              <td class="p-4 text-muted-foreground">{{ invoice.numeroDepense }}</td>
+              <td class="p-4 text-muted-foreground">{{ invoice.numeroDossier }}</td>
+              <td class="p-4 font-medium">{{ invoice.nomFournisseur }}</td>
+              <td class="p-4 text-right font-mono">{{ invoice.montantHT.toFixed(1) }}</td>
+              <td class="p-4 text-right font-mono">{{ invoice.montantTVA.toFixed(1) }}</td>
+              <td class="p-4 text-right font-mono font-medium">{{ invoice.montantTTC.toFixed(1) }}</td>
+              <td class="p-4">
+                <app-status-badge [variant]="getPhaseVariant(invoice.phase)">
+                  {{ getPhaseLabel(invoice.phase) }}
+                </app-status-badge>
+              </td>
+              <td class="p-4">
+                <app-button variant="ghost" size="icon" class="h-8 w-8">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+                  </svg>
+                </app-button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="px-4 py-3 border-t border-border flex items-center justify-between text-sm text-muted-foreground">
+        <div class="flex items-center gap-2">
+          <span>Items par page:</span>
+          <select class="bg-secondary border border-border rounded px-2 py-1 text-foreground">
+            <option>4</option>
+            <option>10</option>
+            <option>25</option>
+            <option>50</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-4">
+          <span>1 – {{ invoices.length }} of 47</span>
+          <div class="flex gap-1">
+            <app-button variant="outline" size="icon" class="h-8 w-8" [disabled]="true">
+              ‹
+            </app-button>
+            <app-button variant="outline" size="icon" class="h-8 w-8">
+              ›
+            </app-button>
+          </div>
+        </div>
+      </div>
+    </div>

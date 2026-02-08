@@ -1,0 +1,22 @@
+<div>
+    <button
+        type="button"
+        (click)="toggle()"
+        class="w-full flex items-center justify-between bg-brand-gold text-primary-foreground hover:bg-brand-gold-dark rounded-lg px-4 py-3 h-auto transition-colors"
+    >
+        <span class="font-semibold">{{ title }}</span>
+        <svg 
+          class="h-5 w-5 transition-transform duration-200"
+          [class.rotate-180]="isOpen()"
+          fill="none" 
+          stroke="currentColor" 
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+    </button>
+      
+    <div [@collapse]="isOpen()" class="pt-4">
+        <ng-content />
+    </div>
+</div>
